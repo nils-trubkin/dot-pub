@@ -5,7 +5,7 @@ return {
     config = function()
         require("minuet").setup({
             duet = {
-                provider = 'openai_compatible',
+                provider = "openai_compatible",
                 provider_options = {
                     openai_compatible = {
                         api_key = "OPENAI_API_KEY", -- ignored but required field
@@ -20,7 +20,7 @@ return {
                 },
                 request_timeout = 15,
             },
-            provider = 'openai_fim_compatible',
+            provider = "openai_fim_compatible",
             n_completions = 3, -- recommend for local model for resource saving
             -- I recommend beginning with a small context window size and incrementally
             -- expanding it, depending on your local computing power. A context window
@@ -32,27 +32,27 @@ return {
                 openai_fim_compatible = {
                     -- For Windows users, TERM may not be present in environment variables.
                     -- Consider using APPDATA instead.
-                    api_key = 'TERM',
-                    name = 'Ollama',
-                    end_point = 'http://localhost:11434/v1/completions',
-                    model = 'qwen2.5-coder:7b',
+                    api_key = "TERM",
+                    name = "Ollama",
+                    end_point = "http://localhost:11434/v1/completions",
+                    model = "qwen2.5-coder:7b",
                     optional = {
                         max_tokens = 56,
                         top_p = 0.9,
                     },
                 },
             },
-            request_timeout=100,
+            request_timeout = 100,
             virtualtext = {
-                auto_trigger_ft = { 'python', 'lua' },
+                auto_trigger_ft = { "python", "lua" },
                 keymap = {
-                    accept = "<A-;>",      -- accept whole suggestion
+                    accept = "<A-;>", -- accept whole suggestion
                     accept_line = "<A-l>", -- accept next line
-                    next = "<A-j>",        -- next suggestion
-                    prev = "<A-k>",        -- previous suggestion
-                    dismiss = "<A-h>",     -- dismiss suggestion
+                    next = "<A-j>", -- next suggestion
+                    prev = "<A-k>", -- previous suggestion
+                    dismiss = "<A-h>", -- dismiss suggestion
                 },
-            }
+            },
         })
 
         vim.keymap.set("i", "<A-q>", "<cmd>Minuet duet predict<cr>", { desc = "Minuet duet predict" })

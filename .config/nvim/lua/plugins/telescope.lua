@@ -1,16 +1,16 @@
 return {
-    'nvim-telescope/telescope.nvim',  
+    "nvim-telescope/telescope.nvim",
     event = "VeryLazy",
-    dependencies = { 
-        'nvim-lua/plenary.nvim',
+    dependencies = {
+        "nvim-lua/plenary.nvim",
         {
-            'nvim-telescope/telescope-fzf-native.nvim',
-            build = 'make'
+            "nvim-telescope/telescope-fzf-native.nvim",
+            build = "make",
         },
     },
     config = function()
         -- Telescope
-        local telescope = require('telescope')
+        local telescope = require("telescope")
         local builtin = require("telescope.builtin")
         local actions = require("telescope.actions")
         local action_layout = require("telescope.actions.layout")
@@ -21,11 +21,11 @@ return {
         vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "List buffers" })
         vim.keymap.set("n", "<leader>fr", builtin.resume, { desc = "Resume last Telescope action" })
         vim.keymap.set("n", "<leader>gc", builtin.git_commits, { desc = "Git commits" })
-        vim.keymap.set("n", "<leader>gs", builtin.git_status, { desc = "Git status" }) 
+        vim.keymap.set("n", "<leader>gs", builtin.git_status, { desc = "Git status" })
         vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Git branches" })
         vim.keymap.set("n", "<leader>gf", builtin.git_files, { desc = "Git files" })
         vim.keymap.set("n", "<leader>ht", builtin.help_tags, { desc = "Help tags" })
-        vim.keymap.set("n", "<leader>q",  builtin.quickfix, { desc = "Open quickfix list" })
+        vim.keymap.set("n", "<leader>q", builtin.quickfix, { desc = "Open quickfix list" })
         vim.keymap.set("n", "<leader>mp", builtin.man_pages, { desc = "Man pages" })
         vim.keymap.set("n", "<leader>mr", builtin.registers, { desc = "Registers" })
         vim.keymap.set("n", "<leader>t", builtin.tags, { desc = "Tags" })
@@ -52,9 +52,8 @@ return {
                         ["<M-p>"] = action_layout.toggle_preview,
                     },
                 },
-            }
+            },
         })
         telescope.load_extension("fzf")
-    end
+    end,
 }
-

@@ -1,0 +1,5 @@
+# StyLua settings (https://github.com/JohnnyMorganz/StyLua)
+# 4 spaces matches the majority of existing configs and StyLua's default.
+column_width = 120
+indent_type = "Spaces"
+indent_width = 4
