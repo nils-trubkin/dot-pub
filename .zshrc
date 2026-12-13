@@ -45,6 +45,11 @@ if [ -f ~/.bash_aliases ]; then
     source ~/.bash_aliases
 fi
 
+# local secrets (untracked)
+if [ -f ~/.zshrc.local ]; then
+    source ~/.zshrc.local
+fi
+
 setopt APPEND_HISTORY
 setopt SHARE_HISTORY
 HISTFILE=$HOME/.zhistory
