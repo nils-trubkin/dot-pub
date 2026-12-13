@@ -1,6 +1,8 @@
 # dot-pub
 publicly available dotfiles for my personal use
 
+[![lint](https://github.com/nils-trubkin/dot-pub/actions/workflows/lint.yml/badge.svg)](https://github.com/nils-trubkin/dot-pub/actions/workflows/lint.yml)
+
 ## Requirements
 Installed automatically by `./install.sh` on Debian/Ubuntu, Arch, and Fedora (and derivatives):
 - [GNU Stow](https://www.gnu.org/software/stow/)
