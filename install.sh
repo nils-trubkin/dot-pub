@@ -259,7 +259,24 @@ stow .
 ok "Dotfiles symlinked"
 
 # ───────────────────────────────────────────────────
-#  6. Complete
+#  6. TPM (Tmux Plugin Manager)
+# ───────────────────────────────────────────────────
+
+msg ""
+msg "───────────────────────────────────────────────────"
+msg "PHASE 5: Installing TPM (Tmux Plugin Manager)"
+msg "───────────────────────────────────────────────────"
+
+if [[ -d "$HOME/.tmux/plugins/tpm" ]]; then
+    ok "TPM is already installed"
+else
+    msg "Cloning TPM..."
+    git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+    ok "TPM installed"
+fi
+
+# ───────────────────────────────────────────────────
+#  7. Complete
 # ───────────────────────────────────────────────────
 
 msg ""
@@ -277,6 +294,7 @@ msg "⚙️ NEXT STEPS:"
 msg "  - Switch shell: chsh -s $(command -v zsh)"
 msg "  - Start nvim:   nvim"
 msg "  - Install plugins: nvim +LazySync"
+msg "  - tmux plugins: start tmux, then Prefix + I (C-s I)"
 msg ""
 msg "📁 PATH: ~/.local/bin"
 
