@@ -1,0 +1,24 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # shellcheck ships with the ubuntu-latest runner image;
+      # stylua does not, so grab the latest release binary.
+      - name: Install stylua
+        run: |
+          curl -fsSL -o /tmp/stylua.zip \
+            https://github.com/JohnnyMorganz/StyLua/releases/latest/download/stylua-linux-x86_64.zip
+          unzip -q /tmp/stylua.zip -d /tmp
+          sudo install -m 755 /tmp/stylua /usr/local/bin/stylua
+
+      - name: Run checks
+        run: ./check.sh

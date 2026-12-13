@@ -346,7 +346,7 @@ verify_stow() {
     for entry in "$dotpub_dir"/*; do
         base=${entry##*/}
         case "$base" in
-            .git | .gitignore | .stow-local-ignore | .gitmodules) continue ;;
+            .git | .github | .gitignore | .stow-local-ignore | .gitmodules) continue ;;
             README* | AGENTS* | LICENSE* | COPYING) continue ;;
             install.sh | check.sh | stylua.toml) continue ;;
         esac

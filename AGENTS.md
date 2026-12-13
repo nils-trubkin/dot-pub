@@ -8,9 +8,9 @@ Public dotfiles managed with GNU Stow. Remote: `git@github.com:nils-trubkin/dot-
 - `stow -D .` — remove deployed symlinks
 - `stow -n .` — dry run; prints conflicts/warnings without changing anything
 - Every top-level path in the repo is stowed into `$HOME` as-is (`.zshrc` → `~/.zshrc`).
-- `.stow-local-ignore` excludes `README*`, `AGENTS*`, `install.sh`, `check.sh`, `stylua.toml`, `LICENSE*` from stowing — their absence in `~` is expected, not a bug.
+- `.stow-local-ignore` excludes `README*`, `AGENTS*`, `install.sh`, `check.sh`, `stylua.toml`, `LICENSE*`, `.github` from stowing — their absence in `~` is expected, not a bug.
 - `install.sh` bootstraps fresh machines (packages, Nerd Font, oh-my-posh, TPM, lazy.nvim sync, stow); flags: `--yes` (non-interactive), `--stow-only` (redeploy only), `--remove` (stow -D). Idempotent; not needed for editing dotfiles.
-- `./check.sh` — local lint: shellcheck on `install.sh`/`check.sh`, `stylua --check .config`. Run before committing.
+- `./check.sh` — lint: shellcheck on `install.sh`/`check.sh`, `stylua --check .config`. Run before committing; the same script runs in CI (`.github/workflows/lint.yml`) on pushes to `main` and PRs.
 
 ## Structure
 - `.zshrc` — shell config; **zinit** (not oh-my-zsh) for plugins, self-installs on first load

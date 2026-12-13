@@ -86,6 +86,8 @@ Lint shell and Lua files before committing:
 ```
 Lua formatting is governed by `stylua.toml` (4-space indent); run `stylua .config` to reformat.
 
+The same checks run in CI (GitHub Actions `lint` workflow) on pushes to `main` and pull requests.
+
 ## License
 Feel free to use and modify these dotfiles as you see fit. No warranty is provided.
 
