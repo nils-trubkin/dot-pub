@@ -56,3 +56,5 @@ setopt EXTENDED_HISTORY
 bindkey '\e[A' history-search-backward
 bindkey '\e[B' history-search-forward
 
+# opencode
+export PATH=/home/z/.opencode/bin:$PATH
