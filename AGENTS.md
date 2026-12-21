@@ -33,4 +33,4 @@ Public dotfiles managed with GNU Stow. Remote: `git@github.com:nils-trubkin/dot-
 
 ## Zsh
 - `.zshrc` sources `~/.zshrc.local` (untracked) for secrets — never commit secrets into this repo.
-- Plugins: syntax-highlighting, autosuggestions, completions, vi-mode. Prompt: `oh-my-posh init zsh --config ~/.config/ohmyposh/pure.omp.json` (that's the active theme; `base.toml` is unused).
+- Plugins: syntax-highlighting, autosuggestions, completions. Prompt: `oh-my-posh init zsh --config ~/.config/ohmyposh/pure.omp.json` (that's the active theme; `base.toml` is unused).

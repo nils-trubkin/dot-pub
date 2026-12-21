@@ -31,9 +31,6 @@ zinit light zsh-users/zsh-autosuggestions
 # Add in zsh-completions
 zinit light zsh-users/zsh-completions
 
-# zsh vi mode
-zinit light jeffreytse/zsh-vi-mode
-
 # Load autocomplete
 autoload -U compinit && compinit
 
