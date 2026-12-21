@@ -54,9 +54,27 @@ SAVEHIST=1000
 HISTSIZE=999
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt EXTENDED_HISTORY
-# autocompletion using arrow keys (based on history)
-bindkey '\e[A' history-search-backward
-bindkey '\e[B' history-search-forward
+# Up/Down: move within multiline buffer; at the edge, search history
+bindkey '\e[A' up-line-or-search
+bindkey '\e[B' down-line-or-search
+
+# Home/End keys (covers \e[H, \eOH, \e[1~, \e[7~ variants per terminal)
+bindkey '\e[H' beginning-of-line
+bindkey '\e[1~' beginning-of-line
+bindkey '\eOH' beginning-of-line
+bindkey '\e[7~' beginning-of-line
+bindkey '\e[F' end-of-line
+bindkey '\e[4~' end-of-line
+bindkey '\eOF' end-of-line
+bindkey '\e[8~' end-of-line
+
+# Ctrl+R fuzzy history search via fzf (Ctrl+T files, Alt+C cd)
+if command -v fzf >/dev/null; then
+    source <(fzf --zsh)
+else
+    # stock zsh binds ^R to redisplay; keep basic history search as fallback
+    bindkey '^R' history-incremental-search-backward
+fi
 
 # opencode
 export PATH=/home/z/.opencode/bin:$PATH
